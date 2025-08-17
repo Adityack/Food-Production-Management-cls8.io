@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning: Food Production and its Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x800/a0e8af/333333?text=Lush+Farm');
+            background-size: cover;
+            background-position: center;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            background-color: #d1fae5; /* A light green */
+            transform: translateX(5px);
+        }
+        .quiz-option.selected {
+            background-color: #6ee7b7; /* A medium green */
+            color: #064e3b;
+            border-color: #065f46;
+        }
+        .quiz-option.correct {
+            background-color: #34d399;
+            color: white;
+            border-color: #059669;
+        }
+        .quiz-option.incorrect {
+            background-color: #f87171;
+            color: white;
+            border-color: #dc2626;
+        }
+        .progress-bar-inner {
+            transition: width 0.5s ease-in-out;
+        }
+        /* Animation for elements fading in on scroll */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-element {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-green-700 font-poppins">AgriLearn</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#agriculture" class="text-gray-600 hover:text-green-600">Agriculture</a>
+                <a href="#crops" class="text-gray-600 hover:text-green-600">Crops</a>
+                <a href="#animal-husbandry" class="text-gray-600 hover:text-green-600">Animal Husbandry</a>
+                <a href="#quiz" class="text-gray-600 hover:text-green-600">Quiz</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-3">
+            <a href="#agriculture" class="block py-2 text-gray-600 hover:text-green-600">Agriculture</a>
+            <a href="#crops" class="block py-2 text-gray-600 hover:text-green-600">Crops</a>
+            <a href="#animal-husbandry" class="block py-2 text-gray-600 hover:text-green-600">Animal Husbandry</a>
+            <a href="#quiz" class="block py-2 text-gray-600 hover:text-green-600">Quiz</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white h-[60vh] flex items-center">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold font-poppins mb-4 leading-tight">Food Production & Management</h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">An interactive journey into the world of agriculture, crops, and animal husbandry. Let's learn by doing!</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Agriculture Section -->
+        <section id="agriculture" class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-12 font-poppins text-green-800">The Foundation: Agriculture</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="observe">
+                    <h3 class="text-2xl font-semibold mb-4">What is Agriculture?</h3>
+                    <p class="mb-4">The process of raising crops in a field for food and other useful products. The term comes from Latin words: <span class="font-semibold text-green-700">'Ager' (field)</span> and <span class="font-semibold text-green-700">'Cultura' (to cultivate)</span>.</p>
+                    <p>A farmer performs many tasks, called <span class="font-semibold">agricultural practices</span>, to ensure a healthy and good yield of crops.</p>
+                </div>
+                <div class="observe">
+                    <img src="https://placehold.co/500x300/c7f9cc/333333?text=Farming+Scene" alt="Farming Scene" class="rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/500x300/c7f9cc/333333?text=Image+Not+Found';">
+                </div>
+            </div>
+            <div class="mt-12">
+                <h3 class="text-2xl font-semibold text-center mb-8">Key Agricultural Practices</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tilling/Ploughing -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">🚜</div>
+                        <h4 class="font-bold text-lg mb-2">Tilling / Ploughing</h4>
+                        <p>Loosening and turning the soil to prepare it for seeds. This aerates the soil and helps roots penetrate deeper.</p>
+                    </div>
+                    <!-- Sowing -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">🌱</div>
+                        <h4 class="font-bold text-lg mb-2">Sowing Seeds</h4>
+                        <p>Planting seeds at the right depth to get enough air, water, and warmth to germinate.</p>
+                    </div>
+                    <!-- Irrigation -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">💧</div>
+                        <h4 class="font-bold text-lg mb-2">Irrigation</h4>
+                        <p>Watering the fields regularly according to the needs of the crops for healthy growth.</p>
+                    </div>
+                     <!-- Weeding -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">🌿</div>
+                        <h4 class="font-bold text-lg mb-2">Weeding</h4>
+                        <p>Removing unwanted wild plants (weeds) that compete with crops for nutrients, water, and sunlight.</p>
+                    </div>
+                    <!-- Harvesting -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">🌾</div>
+                        <h4 class="font-bold text-lg mb-2">Harvesting</h4>
+                        <p>Cutting and gathering the mature crop from the fields. This can be done manually or with machines.</p>
+                    </div>
+                    <!-- Storage -->
+                    <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                        <div class="text-3xl mb-4 text-green-600">📦</div>
+                        <h4 class="font-bold text-lg mb-2">Storage</h4>
+                        <p>Protecting the harvested crops from damage by pests like rats, insects, and moisture for future use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crops Section -->
+        <section id="crops" class="my-16 bg-green-50 p-8 rounded-lg">
+            <h2 class="text-3xl font-bold text-center mb-12 font-poppins text-green-800">Crops of India</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Kharif Crops -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <h3 class="text-2xl font-semibold mb-4 text-orange-600">Kharif Crops (Monsoon)</h3>
+                    <p class="mb-4">Sown during the monsoon season (June-July) and harvested in autumn (September-October).</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Rice</span>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Maize</span>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Cotton</span>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Groundnut</span>
+                    </div>
+                </div>
+                <!-- Rabi Crops -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">Rabi Crops (Winter)</h3>
+                    <p class="mb-4">Sown during winter (October-December) and harvested in spring (March-April).</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Wheat</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Mustard</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Barley</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Peas</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animal Husbandry Section -->
+        <section id="animal-husbandry" class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-12 font-poppins text-green-800">Animal Husbandry</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">The branch of agriculture that deals with the feeding, shelter, health, and breeding of domesticated animals (livestock).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Milk-yielding -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <img src="https://placehold.co/400x250/e0f2fe/333333?text=Cow" alt="Cow" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/e0f2fe/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Milk-Yielding Animals</h4>
+                    <p>Animals like cows, buffaloes, and goats reared for milk production. The White Revolution significantly increased milk production in India.</p>
+                </div>
+                <!-- Meat & Egg-yielding -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <img src="https://placehold.co/400x250/fef3c7/333333?text=Poultry" alt="Poultry" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/fef3c7/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Meat & Egg-Yielding Animals</h4>
+                    <p>Includes poultry (hen, duck), goats, sheep, and pigs. Poultry farming focuses on raising birds for eggs (layers) and meat (broilers).</p>
+                </div>
+                <!-- Pisciculture -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                     <img src="https://placehold.co/400x250/dbeafe/333333?text=Fish" alt="Fish" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/dbeafe/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Pisciculture (Fish Farming)</h4>
+                    <p>The rearing, breeding, and management of fish on a large scale. Fish are a great source of protein and vitamins A & D.</p>
+                </div>
+                <!-- Apiculture -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <img src="https://placehold.co/400x250/fef9c3/333333?text=Honeybee" alt="Honeybee" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/fef9c3/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Apiculture (Bee-keeping)</h4>
+                    <p>The breeding and management of honeybees for commercial production of honey and beeswax.</p>
+                </div>
+                <!-- Sericulture -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <img src="https://placehold.co/400x250/f3e8ff/333333?text=Silkworm" alt="Silkworm" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/f3e8ff/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Sericulture (Silk Farming)</h4>
+                    <p>The breeding and management of silkworms (larva of silk moth) for the production of silk yarn.</p>
+                </div>
+                <!-- Useful Microorganisms -->
+                <div class="card bg-white p-6 rounded-lg shadow-lg observe">
+                    <img src="https://placehold.co/400x250/dcfce7/333333?text=Yeast+%26+Bacteria" alt="Yeast and Bacteria" class="rounded-md mb-4 w-full h-40 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x250/dcfce7/333333?text=Image+Not+Found';">
+                    <h4 class="font-bold text-lg mb-2">Useful Microorganisms</h4>
+                    <p>Bacteria and fungi play vital roles, from making curd (Lactobacillus) and bread (yeast) to enriching the soil.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="my-16 bg-gray-100 p-8 rounded-lg">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold font-poppins text-green-800">Test Your Knowledge!</h2>
+                <p class="mt-2 text-lg">Ready to see what you've learned? Select a difficulty level to begin.</p>
+            </div>
+
+            <!-- Level Selection -->
+            <div id="level-selection" class="mt-8 flex justify-center gap-4 flex-wrap">
+                <button data-level="easy" class="level-btn bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Easy Start</button>
+                <button data-level="medium" class="level-btn bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Medium Challenge</button>
+                <button data-level="hard" class="level-btn bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Hard Expert</button>
+            </div>
+
+            <!-- Quiz Interface -->
+            <div id="quiz-container" class="hidden mt-8 max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                <div id="quiz-header" class="flex justify-between items-center mb-6">
+                    <div>
+                        <span id="question-counter" class="text-lg font-semibold text-gray-700"></span>
+                    </div>
+                    <div>
+                        <span id="timer" class="text-xl font-bold text-red-500">15:00</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                    <div id="progress-bar" class="bg-green-600 h-2.5 rounded-full progress-bar-inner" style="width: 0%"></div>
+                </div>
+                <div id="question-area">
+                    <h3 id="question-text" class="text-2xl font-semibold mb-6 text-gray-900"></h3>
+                    <div id="options-container" class="space-y-4"></div>
+                </div>
+                <div id="feedback-area" class="mt-6 hidden">
+                    <p id="feedback-text" class="text-lg font-semibold"></p>
+                    <p id="explanation-text" class="mt-2 text-gray-600"></p>
+                    <button id="next-question-btn" class="mt-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg float-right">Next</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-container" class="hidden mt-8 max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl text-center">
+                <h3 class="text-3xl font-bold mb-4 text-green-800">Quiz Complete!</h3>
+                <p class="text-xl mb-2">Your Score: <span id="final-score" class="font-bold"></span></p>
+                <div class="flex justify-center gap-8 my-6">
+                    <div>
+                        <p class="text-2xl font-bold text-green-600" id="correct-answers"></p>
+                        <p>Correct</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-red-500" id="incorrect-answers"></p>
+                        <p>Incorrect</p>
+                    </div>
+                </div>
+                <p class="text-lg mb-6">Time Taken: <span id="time-taken" class="font-bold"></span></p>
+                <div id="review-answers-container" class="text-left mt-8 max-h-96 overflow-y-auto pr-4">
+                    <h4 class="text-xl font-bold mb-4">Review Your Answers</h4>
+                </div>
+                <button id="restart-quiz-btn" class="mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg">Play Again</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 AgriLearn. An interactive educational resource.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-element');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.observe').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- QUIZ LOGIC ---
+        const quizData = {
+            easy: [
+                { question: "What is the process of raising crops in a field for food called?", options: ["Horticulture", "Agriculture", "Apiculture", "Sericulture"], answer: "Agriculture", explanation: "Agriculture is the science and art of cultivating plants and livestock. The term comes from the Latin words 'Ager' (field) and 'Cultura' (cultivate)." },
+                { question: "Which of these is a Kharif crop?", options: ["Wheat", "Pea", "Rice", "Mustard"], answer: "Rice", explanation: "Kharif crops are grown during the monsoon season. Rice requires a lot of water, making it a typical Kharif crop." },
+                { question: "What is the branch of agriculture dealing with feeding and breeding of livestock called?", options: ["Pisciculture", "Animal Husbandry", "Organic Farming", "Horticulture"], answer: "Animal Husbandry", explanation: "Animal husbandry is the management and care of farm animals by humans for profit." },
+                { question: "Which revolution led to a phenomenal increase in milk production in India?", options: ["Green Revolution", "White Revolution", "Blue Revolution", "Golden Revolution"], answer: "White Revolution", explanation: "The White Revolution, also known as Operation Flood, was a program to increase milk production in India." },
+                { question: "Which microorganism is used to make curd from milk?", options: ["Yeast", "Lactobacillus", "Penicillium", "Azotobacter"], answer: "Lactobacillus", explanation: "Lactobacillus bacteria convert the lactose (sugar) in milk into lactic acid, which causes the milk to curdle." },
+                { question: "The rearing of silkworms for the production of silk is known as:", options: ["Apiculture", "Sericulture", "Pisciculture", "Horticulture"], answer: "Sericulture", explanation: "Sericulture is the cultivation of silkworms to produce silk." },
+                { question: "Which of the following is an example of a Rabi crop?", options: ["Maize", "Cotton", "Wheat", "Jute"], answer: "Wheat", explanation: "Rabi crops are sown in winter and harvested in spring. Wheat is a primary Rabi crop in India." },
+                { question: "The process of removing unwanted plants from a field is called:", options: ["Harvesting", "Weeding", "Sowing", "Tilling"], answer: "Weeding", explanation: "Weeds compete with the main crop for resources, so removing them (weeding) is an important agricultural practice." },
+                { question: "Honeybees are reared for which two main products?", options: ["Silk and Wax", "Honey and Silk", "Honey and Beeswax", "Pollen and Honey"], answer: "Honey and Beeswax", explanation: "Apiculture, or bee-keeping, is practiced to obtain honey, a sweet food source, and beeswax, used in various products." },
+                { question: "Which of these is a milk-yielding animal?", options: ["Hen", "Goat", "Pig", "Fish"], answer: "Goat", explanation: "Goats, along with cows and buffaloes, are common milch animals reared for their milk." },
+                { question: "The Green Revolution in India was led by:", options: ["Dr. Norman Borlaug", "Dr. M. S. Swaminathan", "Dr. J. C. Bose", "None of these"], answer: "Dr. M. S. Swaminathan", explanation: "Dr. M. S. Swaminathan is known as the 'Father of the Green Revolution in India' for his role in developing high-yielding varieties of wheat." },
+                { question: "What are cereals like rice and wheat a rich source of?", options: ["Proteins", "Fats", "Vitamins", "Carbohydrates"], answer: "Carbohydrates", explanation: "Cereals are staple foods that are a primary source of energy in the form of carbohydrates." },
+                { question: "What is the rearing of fish on a large scale called?", options: ["Aquaculture", "Pisciculture", "Sericulture", "Apiculture"], answer: "Pisciculture", explanation: "Pisciculture specifically refers to the farming of fish. Aquaculture is a broader term for farming of all aquatic organisms." },
+                { question: "Which food item is made using yeast?", options: ["Curd", "Cheese", "Bread", "Vinegar"], answer: "Bread", explanation: "Yeast is used in baking as a leavening agent. It releases carbon dioxide, which makes the dough rise and the bread fluffy." },
+                { question: "What are cash crops?", options: ["Crops grown only for food", "Crops grown for commercial value to earn profit", "Crops grown in winter", "Crops that grow very fast"], answer: "Crops grown for commercial value to earn profit", explanation: "Cash crops like cotton, sugarcane, and coffee are grown primarily for sale in the market rather than for consumption by the farmer." },
+                { question: "What is the first step in agricultural practices?", options: ["Sowing", "Irrigation", "Preparation of soil", "Harvesting"], answer: "Preparation of soil", explanation: "Before sowing seeds, the soil must be prepared by tilling or ploughing to ensure it is suitable for crop growth." },
+                { question: "Poultry farming is the rearing of birds for:", options: ["Milk and Wool", "Eggs and Meat", "Honey and Wax", "Silk and Fibre"], answer: "Eggs and Meat", explanation: "Poultry like hens and ducks are raised on farms for their eggs and meat." },
+                { question: "Which of the following is NOT a cereal?", options: ["Wheat", "Rice", "Maize", "Pea"], answer: "Pea", explanation: "Pea is a pulse (legume), while wheat, rice, and maize are cereals." },
+                { question: "Organic farming avoids the use of:", options: ["Organic manure", "Synthetic pesticides and fertilizers", "Bio-agents", "Recycled farm waste"], answer: "Synthetic pesticides and fertilizers", explanation: "The core principle of organic farming is to use natural inputs and avoid synthetic chemicals." },
+                { question: "What is an orchard?", options: ["A field for growing cereals", "A garden for cultivating fruits and nuts", "A place to rear fish", "A farm for poultry"], answer: "A garden for cultivating fruits and nuts", explanation: "Orchards are dedicated areas where fruit and nut-producing trees are grown, often as cash crops." },
+                { question: "What are domesticated animals raised by humans for their usefulness called?", options: ["Wildlife", "Pests", "Livestock", "Weeds"], answer: "Livestock", explanation: "Livestock includes animals like cattle, sheep, goats, and poultry that are domesticated for food, fiber, or labor." },
+                { question: "Which of these is a tuber crop?", options: ["Sweet Potato", "Potato", "Sugarcane", "Turnip"], answer: "Potato", explanation: "A tuber is a swollen underground plant stem. Potato is a classic example of a tuber crop." },
+                { question: "The separation of fibres from plants like jute by the action of bacteria is called:", options: ["Tanning", "Retting", "Fermentation", "Decomposition"], answer: "Retting", explanation: "Retting is a process that uses microorganisms and moisture to dissolve cellular tissues surrounding bast-fiber bundles, facilitating separation of the fiber from the stem." },
+                { question: "Cod liver oil from fish is a good source of:", options: ["Vitamin C", "Protein", "Vitamins A and D", "Carbohydrates"], answer: "Vitamins A and D", explanation: "Fish liver oils, like cod liver oil, are well-known for being rich in fat-soluble vitamins A and D." },
+                { question: "What is the scientific name of the silk moth?", options: ["Apis mellifera", "Lactobacillus", "Bombyx mori", "Rhizobium"], answer: "Bombyx mori", explanation: "Bombyx mori is the species of silk moth whose larva, the silkworm, is cultivated in sericulture." },
+                // NEW EASY QUESTIONS START HERE
+                { question: "Which of these is a tool used for ploughing?", options: ["Scythe", "Tractor", "Silo", "Sprinkler"], answer: "Tractor", explanation: "Tractors are modern agricultural implements used for ploughing fields, replacing traditional animal labor." },
+                { question: "Pulses like gram and peas are a good source of what nutrient?", options: ["Fats", "Carbohydrates", "Proteins", "Vitamins"], answer: "Proteins", explanation: "Pulses are a major source of protein, especially in vegetarian diets." },
+                { question: "The place where bees are reared is known as an:", options: ["Aquarium", "Terrarium", "Apiary", "Piggery"], answer: "Apiary", explanation: "An apiary is a location where beehives of honey bees are kept." },
+                { question: "Which of the following is a plantation crop?", options: ["Maize", "Tea", "Barley", "Spinach"], answer: "Tea", explanation: "Plantation crops like tea, coffee, and rubber are grown on large estates or plantations." },
+                { question: "What is the term for the unwanted, wild plants that grow in a crop field?", options: ["Herbs", "Shrubs", "Weeds", "Fodder"], answer: "Weeds", explanation: "Weeds are undesirable plants that compete with cultivated plants for resources." },
+                { question: "Pigs are reared for meat, which is also known as:", options: ["Mutton", "Beef", "Pork", "Venison"], answer: "Pork", explanation: "Pork is the culinary name for the meat derived from pigs." },
+                { question: "Which of these is a fibre crop?", options: ["Sugarcane", "Cotton", "Beetroot", "Potato"], answer: "Cotton", explanation: "Cotton is grown for its fibre, which is used to make textiles and clothing." },
+                { question: "The process of loosening and turning the soil is called:", options: ["Harvesting", "Irrigation", "Weeding", "Tilling"], answer: "Tilling", explanation: "Tilling, or ploughing, is the essential first step of preparing soil for planting." },
+                { question: "Which animal product is a source of lac?", options: ["Honeybee", "Silk moth", "Lac insect", "Sheep"], answer: "Lac insect", explanation: "Lac is a resinous secretion from the lac insect, used in shellac and dyes." },
+                { question: "What does 'Hortus' mean in the word 'Horticulture'?", options: ["To Grow", "Field", "Flower", "Water"], answer: "Field", explanation: "The term 'horticulture' is derived from the Latin words 'Hortus' meaning field or garden, and 'Cultura' meaning to cultivate." },
+                { question: "Which of these is an example of a root crop?", options: ["Potato", "Ginger", "Turnip", "Onion"], answer: "Turnip", explanation: "A root crop is a plant where the root is the edible part. Turnips and carrots are examples." },
+                { question: "What is the main purpose of storing grains in a silo or granary?", options: ["To dry them", "To protect them from pests and moisture", "To sell them immediately", "To grind them into flour"], answer: "To protect them from pests and moisture", explanation: "Proper storage is crucial to prevent the harvested crop from spoiling or being eaten by pests." },
+                { question: "Which of these animals is considered a 'draught animal'?", options: ["Hen", "Goat", "Buffalo (male)", "Pig"], answer: "Buffalo (male)", explanation: "Draught animals, like male buffaloes or oxen, are used for labor such as ploughing fields." },
+                { question: "What is the main food for silkworms?", options: ["Nectar", "Mulberry leaves", "Grains", "Insects"], answer: "Mulberry leaves", explanation: "Silkworms primarily feed on the leaves of mulberry trees to grow and produce silk cocoons." },
+                { question: "Which of these is a spice?", options: ["Jute", "Turmeric", "Teak", "Hemp"], answer: "Turmeric", explanation: "Turmeric is a common spice derived from the root of the Curcuma longa plant." },
+                { question: "The rearing and management of pigs is called:", options: ["Piggery", "Apiary", "Poultry", "Fishery"], answer: "Piggery", explanation: "Piggery is the specific term for the farming of domestic pigs." },
+                { question: "Which of the following is an oilseed crop?", options: ["Barley", "Gram", "Sunflower", "Ragi"], answer: "Sunflower", explanation: "Sunflower seeds are crushed to extract oil, which is used for cooking." },
+                { question: "The American biologist who led the Green Revolution globally was:", options: ["M. S. Swaminathan", "J. C. Bose", "Norman Borlaug", "Charles Darwin"], answer: "Norman Borlaug", explanation: "Dr. Norman Borlaug is considered the 'Father of the Green Revolution' for his work in developing high-yielding wheat varieties." },
+                { question: "What is the process of cutting and gathering a mature crop called?", options: ["Sowing", "Weeding", "Harvesting", "Threshing"], answer: "Harvesting", explanation: "Harvesting is the step in farming when the crops are ready to be collected from the fields." },
+                { question: "Which of these is a freshwater fish?", options: ["Salmon", "Tuna", "Rohu", "Sardine"], answer: "Rohu", explanation: "Rohu and Catla are common freshwater fish farmed in India. Salmon and Tuna are marine (saltwater) fish." }
+            ],
+            medium: [
+                { question: "What is the key difference between food crops and cash crops?", options: ["Food crops are edible, cash crops are not", "All food crops can be cash crops, but not all cash crops are food crops", "Cash crops are only grown in summer", "Food crops do not require irrigation"], answer: "All food crops can be cash crops, but not all cash crops are food crops", explanation: "A farmer can sell food crops like wheat for cash, but cannot eat cash crops like cotton or rubber." },
+                { question: "What are the two main types of cattle feed?", options: ["Wet and Dry", "Roughage and Concentrates", "Organic and Inorganic", "Grains and Grass"], answer: "Roughage and Concentrates", explanation: "Roughage (like hay) is high in fibre, while concentrates (like oil cakes) are high in nutrients." },
+                { question: "Which of these is an exotic breed of cow?", options: ["Sahiwal", "Gir", "Red Sindhi", "Jersey"], answer: "Jersey", explanation: "Exotic breeds are those brought from foreign lands. Jersey, Swiss, and Holstein-Friesian are examples. Sahiwal, Gir, and Red Sindhi are indigenous (desi) breeds." },
+                { question: "Aspergillosis is a disease in poultry caused by a:", options: ["Virus", "Bacteria", "Fungus", "Protozoa"], answer: "Fungus", explanation: "Aspergillosis is a fungal infection that can affect the respiratory system of birds." },
+                { question: "What is the main advantage of organic farming?", options: ["It produces cheaper food", "It yields more crops than conventional farming", "It is environment friendly and produces toxin-free food", "It requires less hard work"], answer: "It is environment friendly and produces toxin-free food", explanation: "Organic farming avoids synthetic chemicals, reducing pollution and pesticide residues in food." },
+                { question: "What is the difference between layers and broilers in poultry farming?", options: ["Layers are male, broilers are female", "Layers are for eggs, broilers are for meat", "Layers are exotic, broilers are indigenous", "Layers eat grains, broilers eat insects"], answer: "Layers are for eggs, broilers are for meat", explanation: "Poultry birds are raised for two main purposes: egg-laying (layers) and meat production (broilers)." },
+                { question: "Which bio-agent is mentioned as enriching the soil in organic farming?", options: ["Earthworms", "Lactobacillus", "Blue-green algae", "Yeast"], answer: "Blue-green algae", explanation: "Bio-agents like blue-green algae and bacteria like Rhizobium can fix atmospheric nitrogen, naturally enriching the soil." },
+                { question: "Foot and mouth disease in cattle is caused by a:", options: ["Bacteria", "Virus", "Fungus", "Nutrient deficiency"], answer: "Virus", explanation: "Foot and mouth disease is a highly contagious viral disease affecting cattle and other cloven-hoofed animals." },
+                { question: "What is horticulture?", options: ["Farming of cereals only", "Intensive production of vegetables, fruits, and ornamental plants", "The study of soil", "The management of livestock"], answer: "Intensive production of vegetables, fruits, and ornamental plants", explanation: "Horticulture is a specific branch of agriculture focused on garden crops, fruits, and flowers on a commercial scale." },
+                { question: "What is the purpose of adding yeast to dough while baking bread?", options: ["To add flavour", "To add colour", "To make the dough rise", "To kill bacteria"], answer: "To make the dough rise", explanation: "Yeast ferments the sugar in the dough, releasing carbon dioxide gas. These gas bubbles get trapped, causing the dough to rise and become light and fluffy." },
+                { question: "Which of these is an improved cross-breed of cow?", options: ["Gir", "Holstein-Friesian", "Karan-Swiss", "Sahiwal"], answer: "Karan-Swiss", explanation: "Improved cross-breeds are developed by mating exotic bulls with indigenous cows to combine desirable traits. Karan-Swiss is an example." },
+                { question: "Why is uncooked pork considered dangerous?", options: ["It is difficult to digest", "It can be infested with tapeworm cysts", "It has very high fat content", "It lacks essential nutrients"], answer: "It can be infested with tapeworm cysts", explanation: "Pigs can get infested with tapeworms, and consuming undercooked or raw pork can transmit these parasites to humans." },
+                { question: "Which two vitamins are kept at high levels in the feed for broilers?", options: ["Vitamin C and D", "Vitamin A and K", "Vitamin B12 and E", "Vitamin B and C"], answer: "Vitamin A and K", explanation: "The feed for broilers is specifically formulated to be rich in protein and vitamins, particularly A and K, to promote rapid growth." },
+                { question: "What is the role of saprophytic bacteria in nature?", options: ["They cause diseases", "They fix nitrogen", "They decompose dead organic matter", "They produce oxygen"], answer: "They decompose dead organic matter", explanation: "Saprophytic bacteria are nature's scavengers. They break down dead plants and animals, returning nutrients to the soil." },
+                { question: "What is transplantation in agriculture?", options: ["Moving crops from one field to another", "Growing seedlings in a nursery before planting in the main field", "A type of irrigation", "A method of harvesting"], answer: "Growing seedlings in a nursery before planting in the main field", explanation: "For crops like rice, seeds are first grown into seedlings in a nursery and then transferred (transplanted) to the main field." },
+                { question: "Which of these is NOT a plantation crop?", options: ["Coffee", "Tea", "Rubber", "Wheat"], answer: "Wheat", explanation: "Plantation crops are grown on large estates, usually for export. Wheat is a cereal crop, not a plantation crop." },
+                { question: "What is the main difference between pisciculture and aquaculture?", options: ["There is no difference", "Pisciculture is for freshwater fish, aquaculture for marine fish", "Pisciculture is only for fish, aquaculture is for all aquatic organisms", "Aquaculture is a type of pisciculture"], answer: "Pisciculture is only for fish, aquaculture is for all aquatic organisms", explanation: "Pisciculture is the specific farming of fish, whereas aquaculture is a broader term that includes farming of fish, crustaceans (prawns), molluscs (oysters), and aquatic plants." },
+                { question: "What are biofertilizers?", options: ["Chemical fertilizers made in a lab", "Microorganisms that enrich the soil with nutrients", "Fertilizers made from animal bones", "A type of pesticide"], answer: "Microorganisms that enrich the soil with nutrients", explanation: "Biofertilizers consist of living microorganisms like bacteria (Rhizobium, Azotobacter) that help in nitrogen fixation and nutrient mobilization." },
+                { question: "What is the purpose of the Green Revolution?", options: ["To increase forest cover", "To increase global food production, especially cereals", "To promote organic farming", "To increase milk production"], answer: "To increase global food production, especially cereals", explanation: "The Green Revolution was a series of initiatives to boost agricultural production worldwide by using high-yielding varieties, irrigation, and fertilizers." },
+                { question: "Which of these is a fibre crop?", options: ["Sugarcane", "Jute", "Potato", "Sunflower"], answer: "Jute", explanation: "Fibre crops are grown for their fibres, which are used to make textiles, rope, and paper. Jute and cotton are key examples." },
+                { question: "What is the function of worker bees in a honeybee colony?", options: ["To lay eggs", "To produce honey and wax", "To mate with the queen", "To guard the hive only"], answer: "To produce honey and wax", explanation: "The queen lays eggs, the drones (males) mate with the queen, and the workers (sterile females) do all the work, including collecting nectar, producing honey, and building the comb with wax." },
+                { question: "Which disease in poultry is caused by a virus and shows symptoms like paralysis and suffocation?", options: ["Fowlpox", "Aspergillosis", "Ranikhet", "Anthrax"], answer: "Ranikhet", explanation: "Ranikhet disease is a highly contagious viral disease in poultry, characterized by respiratory and nervous system symptoms." },
+                { question: "What is the main component of roughage in cattle feed?", options: ["Protein", "Fat", "Fibre", "Minerals"], answer: "Fibre", explanation: "Roughage, such as hay and straw, provides bulk to the diet and is high in fibre, which is essential for digestion in ruminant animals." },
+                { question: "The process of treating animal skin to produce leather is called:", options: ["Retting", "Ginning", "Tanning", "Weaving"], answer: "Tanning", explanation: "Tanning is the process that converts the protein of the raw hide or skin into a stable material which will not putrefy and is suitable for a wide variety of end applications." },
+                { question: "Morels and some mushrooms are consumed as delicacies. They belong to which group of organisms?", options: ["Bacteria", "Algae", "Fungi", "Protozoa"], answer: "Fungi", explanation: "Mushrooms and morels are the fruiting bodies of certain types of fungi. While many are edible and nutritious, some can be highly poisonous." },
+                // NEW MEDIUM QUESTIONS START HERE
+                { question: "Why must fields be regularly watered according to the needs of the crops?", options: ["To wash away pests", "To provide essential minerals and support photosynthesis", "To keep the soil cool", "To make harvesting easier"], answer: "To provide essential minerals and support photosynthesis", explanation: "Water is essential for plants to absorb nutrients from the soil and for the process of photosynthesis, which creates their food." },
+                { question: "What is a major disadvantage of the excessive use of chemical fertilizers?", options: ["They are difficult to apply", "They can cause water and soil pollution", "They make crops grow too slowly", "They are not effective for all crops"], answer: "They can cause water and soil pollution", explanation: "Runoff of excess chemical fertilizers can pollute nearby water bodies (eutrophication) and degrade soil quality over time." },
+                { question: "Murrah, Mehsani, and Surti are high milk-yielding breeds of which animal?", options: ["Cow", "Goat", "Sheep", "Buffalo"], answer: "Buffalo", explanation: "These are well-known Indian breeds of buffalo, prized for their high milk production during their lactation period." },
+                { question: "What is the difference between an indigenous and an exotic breed of an animal?", options: ["Indigenous are larger", "Exotic breeds are native to the country, indigenous are from foreign lands", "Indigenous breeds are native to the country, exotic are from foreign lands", "Exotic breeds are more disease-resistant"], answer: "Indigenous breeds are native to the country, exotic are from foreign lands", explanation: "Indigenous or 'desi' breeds are native to a particular region, while exotic breeds have been imported from other countries." },
+                { question: "Why is it important for poultry shelters to be clean and airy?", options: ["To make the eggs bigger", "To help prevent the spread of diseases", "To improve the taste of the meat", "To keep the birds quiet"], answer: "To help prevent the spread of diseases", explanation: "Crowded and unsanitary conditions can lead to rapid spread of diseases among the birds. Good ventilation and cleanliness are crucial for their health." },
+                { question: "How does organic farming help in recycling farm waste?", options: ["By burning the waste for energy", "By using it to make synthetic fertilizers", "By composting it to create organic manure", "By burying it deep underground"], answer: "By composting it to create organic manure", explanation: "Organic farming emphasizes recycling nutrients. Farm wastes like straw and livestock excreta are composted and returned to the soil as manure." },
+                { question: "What causes Fowlpox in poultry?", options: ["A fungus", "A bacterium", "A virus", "A nutritional deficiency"], answer: "A virus", explanation: "Fowlpox is a viral infection in birds, characterized by wart-like lesions on the skin and in the respiratory tract." },
+                { question: "What is the primary role of bacteria in the retting of fibres like jute?", options: ["To strengthen the fibres", "To bleach the fibres white", "To decompose the gummy material holding the fibres together", "To add colour to the fibres"], answer: "To decompose the gummy material holding the fibres together", explanation: "Bacteria break down the pectin and other substances that bind the valuable fibres to the woody stalk of the plant." },
+                { question: "What was the main outcome of 'Operation Flood' in India?", options: ["Improved irrigation systems", "A significant increase in fish production", "A large increase in milk production", "A boom in cereal exports"], answer: "A large increase in milk production", explanation: "'Operation Flood' is the program that led to the White Revolution, making India one of the world's largest milk producers." },
+                { question: "Which of these is NOT a method used in organic farming to maintain soil fertility?", options: ["Mixed cropping", "Crop rotation", "Minimal use of synthetic pesticides", "Adding bio-agents"], answer: "Minimal use of synthetic pesticides", explanation: "While avoiding synthetic pesticides is a rule of organic farming, it is for pest control, not directly for maintaining fertility. The other options are methods to replenish soil nutrients." },
+                { question: "Why are high-yielding variety (HYV) seeds a key component of the Green Revolution?", options: ["They require no fertilizer", "They mature in a shorter time and produce more grain", "They can grow in any climate", "They are naturally resistant to all pests"], answer: "They mature in a shorter time and produce more grain", explanation: "HYV seeds are genetically designed to be more productive and have shorter growing cycles, allowing for multiple harvests in a year." },
+                { question: "What is the primary difference between a root crop and a tuber crop?", options: ["Roots grow above ground, tubers below", "Tubers are edible stems, roots are edible roots", "Roots are sweet, tubers are starchy", "Tubers are larger than roots"], answer: "Tubers are edible stems, roots are edible roots", explanation: "Although both grow underground, a tuber (like a potato) is a swollen part of the stem, while a root crop (like a carrot or turnip) is a swollen part of the root system." },
+                { question: "What is the purpose of a 'nursery' in the cultivation of crops like rice?", options: ["To store the harvested rice", "To test the soil quality", "To grow seedlings before transplanting them to the main field", "To keep farming equipment"], answer: "To grow seedlings before transplanting them to the main field", explanation: "A nursery allows for better care and protection of young, delicate seedlings before they are strong enough to be planted in the larger field." },
+                { question: "What is the role of the queen bee in a hive?", options: ["To produce honey", "To build the honeycomb", "To lay eggs", "To lead the workers to flowers"], answer: "To lay eggs", explanation: "The queen bee is the only reproductive female in the colony, and her primary role is to lay all the eggs to sustain the hive's population." },
+                { question: "How do bacteria contribute to the production of vinegar?", options: ["By converting sugar to alcohol", "By converting alcohol to acetic acid", "By breaking down proteins", "By removing water"], answer: "By converting alcohol to acetic acid", explanation: "Specific bacteria (Acetobacter) perform a secondary fermentation, converting the alcohol (produced by yeast) into acetic acid, which is the main component of vinegar." }
+            ],
+            hard: [
+                { question: "Multiple cropping, a key feature of the Green Revolution, involves what practice?", options: ["Using multiple types of fertilizers", "Raising two or more crops on the same land in a year", "Using genetically modified crops", "Exporting crops to multiple countries"], answer: "Raising two or more crops on the same land in a year", explanation: "Multiple cropping maximizes land use by growing different crops in succession on the same piece of land within a single year." },
+                { question: "Why are bio-agents like blue-green algae beneficial in organic farming?", options: ["They act as a natural pesticide", "They release organic matter and improve soil structure", "They break down rocks into soil", "They increase the soil's acidity"], answer: "They release organic matter and improve soil structure", explanation: "Bio-agents improve soil health by adding organic matter, which enhances water-holding capacity and structure, and by fixing atmospheric nitrogen." },
+                { question: "What is the primary nutritional difference between concentrates and roughage for cattle?", options: ["Concentrates are high in fibre, roughage is high in protein", "Concentrates are high in nutrients, roughage is high in fibre", "Concentrates are liquid, roughage is solid", "There is no nutritional difference"], answer: "Concentrates are high in nutrients, roughage is high in fibre", explanation: "Concentrates like oil cakes and grains provide high energy and protein, while roughage like hay provides bulk and fibre for proper digestive function." },
+                { question: "Rinderpest, a cattle disease with symptoms like blood-stained diarrhoea, is caused by what type of pathogen?", options: ["Bacteria", "Fungus", "Virus", "Prion"], answer: "Virus", explanation: "Rinderpest was a devastating viral disease of cattle. It was officially declared eradicated globally in 2011, a major achievement in veterinary medicine." },
+                { question: "Which indigenous breed of hen provides good quality meat but lays fewer, smaller eggs compared to exotic breeds?", options: ["White Leghorn", "Rhode Island Red", "Aseel", "B-77"], answer: "Aseel", explanation: "Indigenous breeds like Aseel are known for their hardiness and meat quality, while exotic breeds like White Leghorn have been selectively bred for high egg production." },
+                { question: "The process of retting fibres like jute relies on the action of which microorganisms?", options: ["Viruses", "Algae", "Bacteria", "Protozoa"], answer: "Bacteria", explanation: "Retting uses bacterial decomposition to break down the pectins that bind the fibres to the woody core of the plant stem, allowing the fibres to be separated." },
+                { question: "What is the primary reason for maintaining optimal temperature and hygiene in broiler housing?", options: ["To make the meat taste better", "To prevent disease outbreaks and ensure efficient growth", "To reduce the cost of feed", "To make the feathers shinier"], answer: "To prevent disease outbreaks and ensure efficient growth", explanation: "Broilers are raised in dense populations, making them susceptible to diseases. Proper hygiene and temperature control are crucial for their health and for converting feed into meat efficiently." },
+                { question: "Which of the following lists contains only cash crops?", options: ["Rice, Wheat, Maize", "Cotton, Tobacco, Sugarcane", "Peas, Beans, Gram", "Potato, Tomato, Spinach"], answer: "Cotton, Tobacco, Sugarcane", explanation: "Cotton (fibre), Tobacco (non-food), and Sugarcane (for sugar) are primarily grown for their commercial value and profit, defining them as cash crops." },
+                { question: "What is the role of bacteria in the digestive tract of herbivorous animals?", options: ["To produce vitamins", "To break down cellulose into simple sugars", "To fight off infections", "To absorb water"], answer: "To break down cellulose into simple sugars", explanation: "Herbivores cannot digest cellulose on their own. They rely on symbiotic bacteria in their gut to break down the tough plant cell walls into absorbable nutrients." },
+                { question: "In sericulture, silk yarn is obtained from which stage of the silk moth's life cycle?", options: ["Egg", "Larva (Silkworm)", "Pupa (Cocoon)", "Adult Moth"], answer: "Pupa (Cocoon)", explanation: "The larva (silkworm) spins a cocoon around itself to enter the pupal stage. This cocoon is made of a single continuous thread of raw silk, which is harvested." },
+                { question: "Which of these is a disadvantage of organic farming mentioned in the text?", options: ["It causes soil pollution", "The produce is less nutritious", "It is expensive and the produce has a shorter shelf life", "It uses more water"], answer: "It is expensive and the produce has a shorter shelf life", explanation: "Organic farming is more labor-intensive and often has lower yields, which makes the produce more expensive. Without preservatives, it may also spoil faster." },
+                { question: "How are improved cross-breed cows like Karan-Fries developed?", options: ["By feeding them special nutrients", "By mating bulls of an exotic breed with cows of a desi breed", "Through genetic engineering in a lab", "By raising them in a different climate"], answer: "By mating bulls of an exotic breed with cows of a desi breed", explanation: "Cross-breeding aims to combine the high milk yield of exotic breeds with the disease resistance and adaptability of indigenous (desi) breeds." },
+                { question: "Why is it important to store harvested crops properly?", options: ["To increase their nutritional value", "To protect them from damage by pests and moisture", "To change their colour", "To make them easier to cook"], answer: "To protect them from damage by pests and moisture", explanation: "Improper storage can lead to massive losses due to pests like rats and insects, as well as spoilage from fungi and bacteria that thrive in moist conditions." },
+                { question: "The manufacturing of vinegar, curd, and cheese all involve a process driven by bacteria. What is this process called?", options: ["Photosynthesis", "Respiration", "Fermentation", "Transpiration"], answer: "Fermentation", explanation: "Fermentation is a metabolic process where microorganisms like bacteria and yeast convert carbohydrates (like sugar) into alcohol or acids." },
+                { question: "Which of the following is an example of a root crop, as distinct from a tuber crop?", options: ["Potato", "Tapioca", "Sweet Potato", "Ginger"], answer: "Sweet Potato", explanation: "A tuber (like a potato) is a swollen stem. A root crop (like a sweet potato or turnip) is a swollen root. Both are underground storage organs, but they originate from different plant parts." },
+                { question: "What is the primary function of drones in a honeybee colony?", options: ["Collect nectar", "Build the honeycomb", "Mate with the queen bee", "Defend the hive"], answer: "Mate with the queen bee", explanation: "Drones are male bees, and their only purpose is to fertilize a new queen. They do not perform any other tasks in the hive." },
+                { question: "Which of these is a bacterial disease in cattle characterized by swelling on body parts, especially the neck?", options: ["Cowpox", "Foot and Mouth Disease", "Rinderpest", "Anthrax"], answer: "Anthrax", explanation: "Anthrax is a serious infectious disease caused by the bacterium Bacillus anthracis. It can affect both animals and humans." },
+                { question: "What distinguishes horticulture from general agriculture?", options: ["Horticulture is done on a smaller scale", "Horticulture focuses on intensive production of specific plant types like fruits and vegetables", "Horticulture does not use machinery", "Horticulture is only for non-food plants"], answer: "Horticulture focuses on intensive production of specific plant types like fruits and vegetables", explanation: "While agriculture is a broad term for all farming, horticulture is more specialized, dealing with the intensive cultivation of garden crops like fruits, vegetables, flowers, and medicinal plants." },
+                { question: "Penicillin, a powerful antibiotic, is obtained from what type of microorganism?", options: ["A bacterium (Streptomyces)", "A fungus (Penicillium)", "A virus (Bacteriophage)", "An alga (Chlorella)"], answer: "A fungus (Penicillium)", explanation: "The discovery of penicillin from the Penicillium fungus by Alexander Fleming revolutionized medicine, heralding the age of antibiotics." },
+                { question: "What is the main reason for the success of the Green Revolution in India?", options: ["Switching completely to organic farming", "Use of high-yielding, disease-resistant varieties of wheat and rice", "Increased rainfall during the 1960s", "A decrease in population"], answer: "Use of high-yielding, disease-resistant varieties of wheat and rice", explanation: "The core of the Green Revolution was the introduction of high-yielding varieties (HYVs) of cereals, which, combined with better irrigation and fertilizers, dramatically increased food production." },
+                { question: "What is the nutritional role of pulses like gram, pea, and lentil in a diet?", options: ["They are a primary source of carbohydrates", "They are a rich source of proteins", "They provide mainly fats and oils", "They are consumed for their high vitamin C content"], answer: "They are a rich source of proteins", explanation: "Pulses are a key source of dietary protein, especially in vegetarian diets. They are the edible seeds of plants in the legume family." },
+                { question: "Which of the following is a marine fish?", options: ["Catla", "Rohu", "Singhara", "Hilsa"], answer: "Hilsa", explanation: "Marine fish live in saltwater oceans and seas. Hilsa, Pomfret, and Salmon are examples. Catla and Rohu are freshwater fish." },
+                { question: "What is the purpose of a 'nursery' in agriculture?", options: ["A storage area for harvested grains", "A place to keep young farm animals", "A seedbed where young plants are raised before transplantation", "A market for selling farm produce"], answer: "A seedbed where young plants are raised before transplantation", explanation: "A nursery provides a controlled environment for seeds to germinate and grow into healthy seedlings, which are then moved to the main field. This is common for crops like rice and many vegetables." },
+                { question: "What is the main chemical conversion that happens when Lactobacillus bacteria make curd?", options: ["Lactose to Lactic Acid", "Sucrose to Alcohol", "Protein to Amino Acids", "Fat to Fatty Acids"], answer: "Lactose to Lactic Acid", explanation: "The bacteria consume lactose, the sugar in milk, and convert it into lactic acid through fermentation. The acid causes the milk proteins (casein) to coagulate, forming curd." },
+                { question: "Which of these is an example of a fibre crop, a sugar crop, and an oilseed crop, respectively?", options: ["Jute, Potato, Mustard", "Cotton, Sugarcane, Sunflower", "Tea, Beetroot, Coconut", "Hemp, Coffee, Groundnut"], answer: "Cotton, Sugarcane, Sunflower", explanation: "Cotton is a fibre crop. Sugarcane is a sugar crop. Sunflower is an oilseed crop. This option correctly matches a crop to each category." },
+                // NEW HARD QUESTIONS START HERE
+                { question: "If a farmer practices crop rotation by planting a leguminous crop like peas after a cereal crop like wheat, what is the primary benefit?", options: ["The peas will scare away pests from the next wheat crop", "The leguminous crop replenishes the soil with nitrogen", "The cereal crop adds essential vitamins to the soil for the peas", "It allows the farmer to use the same fertilizer for both crops"], answer: "The leguminous crop replenishes the soil with nitrogen", explanation: "Leguminous plants have root nodules containing nitrogen-fixing bacteria (like Rhizobium) that convert atmospheric nitrogen into a form usable by plants, naturally fertilizing the soil for the next crop." },
+                { question: "Considering the definitions, which statement accurately relates food crops and cash crops?", options: ["A crop cannot be both a food crop and a cash crop", "All cash crops are inedible", "A farmer growing wheat for sale is treating it as a cash crop", "Food crops are only for a farmer's own consumption"], answer: "A farmer growing wheat for sale is treating it as a cash crop", explanation: "The distinction is based on purpose. While wheat is a food crop, if the primary goal is to sell it for profit, it functions as a cash crop for that farmer. This shows that the categories can overlap." },
+                { question: "Why would an organic farmer prefer using biofertilizers like Azotobacter over synthetic nitrogen fertilizers?", options: ["Biofertilizers release nutrients much faster", "Synthetic fertilizers are always more expensive", "Biofertilizers improve long-term soil health and avoid chemical pollution", "Biofertilizers also act as powerful weed killers"], answer: "Biofertilizers improve long-term soil health and avoid chemical pollution", explanation: "Unlike synthetic fertilizers that can degrade soil structure and cause pollution, biofertilizers (living microbes) enhance soil fertility sustainably and are environmentally friendly." },
+                { question: "A poultry farm experiences an outbreak of Ranikhet disease. What is the most likely cause and type of pathogen?", options: ["Bacterial infection from contaminated feed", "Fungal growth due to high humidity", "Viral infection that is highly contagious", "Protozoan parasite from unclean water"], answer: "Viral infection that is highly contagious", explanation: "Ranikhet (also known as Newcastle disease) is a severe viral disease. Its contagious nature means it can spread rapidly through a flock, making biosecurity critical." },
+                { question: "How does the diet of a broiler chicken differ from that of an egg-laying hen?", options: ["Broilers receive more calcium for shell formation", "Layers receive a diet higher in protein and specific vitamins for rapid muscle growth", "Broilers receive a diet higher in protein and specific vitamins for rapid muscle growth", "There is no significant difference in their diets"], answer: "Broilers receive a diet higher in protein and specific vitamins for rapid muscle growth", explanation: "The nutritional needs are tailored to the purpose. Broilers need a high-protein, energy-rich diet for fast growth, while layers need more calcium and minerals for strong eggshells." },
+                { question: "In the context of the Green Revolution, what is a potential negative consequence of relying heavily on high-yielding varieties (HYVs)?", options: ["A decrease in overall food production", "A loss of biodiversity as traditional crop varieties are abandoned", "An increase in the time taken for crops to mature", "A reduced need for irrigation"], answer: "A loss of biodiversity as traditional crop varieties are abandoned", explanation: "When farmers worldwide switch to a few superior HYVs, the vast genetic diversity of local, traditional crop varieties can be lost, making the food supply more vulnerable to new diseases or climate change." },
+                { question: "What scientific principle is at work when yeast makes idli or dosa batter rise and become sour?", options: ["Photosynthesis, producing oxygen", "Aerobic respiration, producing water", "Anaerobic fermentation, producing carbon dioxide and acid", "Decomposition, breaking down proteins"], answer: "Anaerobic fermentation, producing carbon dioxide and acid", explanation: "Yeast and bacteria in the batter ferment the carbohydrates anaerobically (without oxygen). This produces carbon dioxide gas, which makes the batter rise, and lactic acid, which gives it the characteristic sour taste." },
+                { question: "Why is a cross-breed cow like the Karan-Swiss often more desirable for an Indian farmer than a pure exotic Holstein-Friesian?", options: ["The Karan-Swiss produces more milk than a pure Holstein", "The pure exotic breed is smaller and yields less meat", "The cross-breed combines high milk yield with better adaptation to local climate and diseases", "The cross-breed requires less food and water"], answer: "The cross-breed combines high milk yield with better adaptation to local climate and diseases", explanation: "Cross-breeding aims for the 'best of both worlds': the high productivity of the exotic breed and the hardiness, disease resistance, and climate tolerance of the indigenous (desi) breed." },
+                { question: "If a water body near a farm becomes choked with algae after heavy rains, what is the most likely agricultural cause?", options: ["Runoff of synthetic fertilizers from the fields", "Soil erosion from excessive ploughing", "Use of organic manure on the crops", "Spray of pesticides to control insects"], answer: "Runoff of synthetic fertilizers from the fields", explanation: "This phenomenon, called eutrophication, happens when excess nutrients (nitrogen and phosphorus) from fertilizers wash into water, causing an explosive growth of algae that depletes oxygen and harms aquatic life." },
+                { question: "Which of these practices would be LEAST likely to be found on a certified organic farm?", options: ["Planting a cover crop of clover to add nitrogen to the soil", "Releasing ladybugs to eat aphids", "Applying a quick-release synthetic nitrogen fertilizer", "Creating compost piles from crop residue and animal manure"], answer: "Applying a quick-release synthetic nitrogen fertilizer", explanation: "The fundamental principle of organic farming is the avoidance of synthetic fertilizers and pesticides. All other options are common and accepted organic practices." }
+            ]
+        };
+
+        const levelSelection = document.getElementById('level-selection');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const questionCounter = document.getElementById('question-counter');
+        const timerEl = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackText = document.getElementById('feedback-text');
+        const explanationText = document.getElementById('explanation-text');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        const restartQuizBtn = document.getElementById('restart-quiz-btn');
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 900; // 15 minutes in seconds
+        let userAnswers = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz(level) {
+            const allQuestions = quizData[level];
+            currentQuestions = shuffleArray([...allQuestions]).slice(0, 25);
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            timeLeft = 900;
+            
+            levelSelection.classList.add('hidden');
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            
+            displayQuestion();
+            startTimer();
+        }
+
+        function displayQuestion() {
+            feedbackArea.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            
+            const question = currentQuestions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / currentQuestions.length) * 100}%`;
+
+            const shuffledOptions = shuffleArray([...question.options]);
+            shuffledOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('quiz-option', 'w-full', 'text-left', 'p-4', 'border-2', 'rounded-lg', 'bg-gray-50');
+                button.onclick = () => selectAnswer(button, option);
+                optionsContainer.appendChild(button);
+            });
+        }
+        
+        function selectAnswer(button, selectedOption) {
+            // Disable all options after one is selected
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-gray-100');
+            });
+
+            const question = currentQuestions[currentQuestionIndex];
+            const isCorrect = selectedOption === question.answer;
+
+            userAnswers.push({
+                question: question.question,
+                selected: selectedOption,
+                correct: question.answer,
+                isCorrect: isCorrect,
+                explanation: question.explanation
+            });
+
+            if (isCorrect) {
+                score++;
+                button.classList.add('correct');
+                feedbackText.textContent = "Correct! 🎉";
+                feedbackText.className = "text-lg font-semibold text-green-600";
+            } else {
+                button.classList.add('incorrect');
+                feedbackText.textContent = "Not quite... �";
+                feedbackText.className = "text-lg font-semibold text-red-500";
+                // Highlight the correct answer
+                Array.from(optionsContainer.children).forEach(btn => {
+                    if (btn.textContent === question.answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            
+            explanationText.textContent = question.explanation;
+            feedbackArea.classList.remove('hidden');
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerEl.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    showResults();
+                }
+            }, 1000);
+        }
+        
+        function showResults() {
+            clearInterval(timer);
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = `${score} / ${currentQuestions.length}`;
+            document.getElementById('correct-answers').textContent = score;
+            document.getElementById('incorrect-answers').textContent = currentQuestions.length - score;
+            
+            const timeTaken = 900 - timeLeft;
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+            document.getElementById('time-taken').textContent = `${minutes} min ${seconds} sec`;
+
+            const reviewContainer = document.getElementById('review-answers-container');
+            reviewContainer.innerHTML = '<h4 class="text-xl font-bold mb-4">Review Your Answers</h4>'; // Clear previous results
+            userAnswers.forEach((ans, index) => {
+                const resultEl = document.createElement('div');
+                resultEl.classList.add('mb-6', 'p-4', 'rounded-lg');
+                resultEl.style.backgroundColor = ans.isCorrect ? '#f0fdf4' : '#fef2f2';
+                resultEl.innerHTML = `
+                    <p class="font-semibold">${index + 1}. ${ans.question}</p>
+                    <p class="mt-2 ${ans.isCorrect ? 'text-green-700' : 'text-red-700'}">Your answer: ${ans.selected}</p>
+                    ${!ans.isCorrect ? `<p class="text-green-700">Correct answer: ${ans.correct}</p>` : ''}
+                    <p class="mt-2 text-sm text-gray-600"><span class="font-semibold">Explanation:</span> ${ans.explanation}</p>
+                `;
+                reviewContainer.appendChild(resultEl);
+            });
+        }
+
+        document.querySelectorAll('.level-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                startQuiz(button.dataset.level);
+            });
+        });
+
+        nextQuestionBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        restartQuizBtn.addEventListener('click', () => {
+            resultsContainer.classList.add('hidden');
+            levelSelection.classList.remove('hidden');
+        });
+
+    </script>
+</body>
+</html>
+�
